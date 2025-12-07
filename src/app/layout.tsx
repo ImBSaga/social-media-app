@@ -6,6 +6,9 @@ import './globals.css';
 // Providers
 import { AppProvider } from '@/providers/app-providers';
 
+// Toast
+import { Toaster } from '@/components/ui/atoms/sonner';
+
 // Font
 const sfPro = localFont({
   src: '../../public/fonts/SF-Pro.ttf',
@@ -25,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={clsx(sfPro.variable, 'antialiased')}>
+        <Toaster />
         <AppProvider>{children}</AppProvider>
       </body>
     </html>

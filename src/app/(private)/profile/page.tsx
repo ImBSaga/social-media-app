@@ -1,0 +1,131 @@
+'use client';
+
+import Image from 'next/image';
+
+// Shadcn
+import { Button } from '@/components/ui/atoms/button';
+
+// Router
+import { useRouter } from 'next/navigation';
+
+// Hooks
+import { useGetMe, useGetMePosts } from '@/hooks/useMe';
+
+export default function Profile() {
+  // Router
+  const router = useRouter();
+
+  // Data
+  const { data: meData, isLoading: isMeLoading } = useGetMe();
+  const { data: postsData, isLoading: isPostsLoading } = useGetMePosts({
+    page: 1,
+    limit: 10,
+  });
+
+  if (isMeLoading || isPostsLoading) {
+    return <div>Loading...</div>;
+  }
+
+  const profile = meData?.data.profile;
+  const stats = meData?.data.stats;
+  const posts = postsData?.data.items;
+
+  return (
+    <main className="flex flex-col justify-center min-h-screen w-[80vw] max-w-[400px] gap-5 overflow-auto mx-auto">
+      {/* Profile Info */}
+      <section className="p-4 flex flex-col gap-6">
+        <div className="flex items-center gap-6">
+          <div className="w-20 h-20 rounded-full overflow-hidden bg-white border border-border shrink-0">
+            {profile?.avatarUrl ? (
+              <img
+                src={profile.avatarUrl}
+                alt={profile.username}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <Image
+                src="/icons/icon-avatar.svg"
+                alt={'Avatar'}
+                width={80}
+                height={80}
+                className="w-full h-full object-cover"
+              />
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <div className="font-bold text-lg">{profile?.name}</div>
+            <p className="text-sm whitespace-pre-wrap leading-relaxed">
+              {profile?.username}
+            </p>
+          </div>
+        </div>
+
+        <Button
+          onClick={() => router.push('/profile/edit')}
+          variant="default"
+          className="flex-1 font-semibold"
+        >
+          Edit Profile
+        </Button>
+
+        <p className="text-sm whitespace-pre-wrap leading-relaxed">
+          {profile?.bio}
+        </p>
+
+        <div className="flex-1 flex justify-around text-center">
+          <div className="flex flex-col items-center">
+            <span className="font-bold text-lg">{stats?.posts || 0}</span>
+            <span className="text-xs text-muted-foreground">Posts</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="font-bold text-lg">{stats?.followers || 0}</span>
+            <span className="text-xs text-muted-foreground">Followers</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="font-bold text-lg">{stats?.following || 0}</span>
+            <span className="text-xs text-muted-foreground">Following</span>
+          </div>
+          <div className="flex flex-col items-center">
+            <span className="font-bold text-lg">{stats?.likes || 0}</span>
+            <span className="text-xs text-muted-foreground">Likes</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Posts Grid */}
+      <section className="grid grid-cols-3 gap-0.5 mt-2">
+        {posts?.map((post) => (
+          <div
+            key={post.id}
+            className="aspect-square bg-muted relative group cursor-pointer overflow-hidden"
+          >
+            {post.imageUrl ? (
+              <img
+                src={post.imageUrl}
+                alt={post.caption}
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
+                No Image
+              </div>
+            )}
+          </div>
+        ))}
+        {(!posts || posts.length === 0) && (
+          <div className="col-span-3 py-10 text-center text-muted-foreground">
+            No posts yet.
+          </div>
+        )}
+      </section>
+
+      {/* Navigation */}
+      <div className="fixed bottom-14 left-0 right-0 bg-amber-100 border-t border-border flex justify-around items-center h-16 max-w-md mx-auto z-10">
+        <Button onClick={() => router.push('/timeline')}>Home</Button>
+        <Button onClick={() => router.push('/post/add-post')}>Post</Button>
+        <Button onClick={() => router.push('/profile')}>Profile</Button>
+      </div>
+    </main>
+  );
+}
