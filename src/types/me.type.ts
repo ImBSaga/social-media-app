@@ -117,7 +117,7 @@ export type GetMeSavedPostsResponse = {
   success: boolean;
   message: string;
   data: {
-    posts: Post[];
+    posts: GetMePostItem[];
     pagination: Pagination;
   };
 };

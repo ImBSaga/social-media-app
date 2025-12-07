@@ -23,90 +23,11 @@ import {
 import { useRouter } from 'next/navigation';
 
 // Hooks
-import {
-  useGetMe,
-  useGetMePosts,
-  useGetMeSavedPosts,
-  useGetMeFollowers,
-  useGetMeFollowing,
-} from '@/hooks/useMe';
+import { useGetMe, useGetMePosts, useGetMeSavedPosts } from '@/hooks/useMe';
 
-const FollowersList = () => {
-  const { data, isLoading } = useGetMeFollowers({ page: 1, limit: 10 });
-  const followers = data?.data.users || [];
-
-  if (isLoading) return <div className="p-4 text-center">Loading...</div>;
-  if (followers.length === 0)
-    return <div className="p-4 text-center">No followers yet.</div>;
-
-  return (
-    <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
-      {followers.map((user) => (
-        <div key={user.id} className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
-            {user.avatarUrl ? (
-              <img
-                src={user.avatarUrl}
-                alt={user.username}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full bg-slate-200 flex items-center justify-center text-xs text-muted-foreground">
-                ?
-              </div>
-            )}
-          </div>
-          <div className="text-sm">
-            <p className="font-semibold">{user.username}</p>
-            <p className="text-muted-foreground">{user.name}</p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-const FollowingList = () => {
-  const { data, isLoading } = useGetMeFollowing({ page: 1, limit: 10 });
-  const following = data?.data.users || [];
-
-  if (isLoading) return <div className="p-4 text-center">Loading...</div>;
-  if (following.length === 0)
-    return <div className="p-4 text-center">No following yet.</div>;
-
-  return (
-    <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
-      {following.map((user) => (
-        <div key={user.id} className="flex items-center gap-3">
-          <div
-            onClick={() => console.log(user)}
-            className="flex flex-1 items-center gap-3"
-          >
-            <div className="w-10 h-10 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
-              {user.avatarUrl ? (
-                <img
-                  src={user.avatarUrl}
-                  alt={user.username}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-slate-200 flex items-center justify-center text-xs text-muted-foreground">
-                  ?
-                </div>
-              )}
-            </div>
-            <div className="text-sm">
-              <p className="font-semibold">{user.username}</p>
-              <p className="text-muted-foreground">{user.name}</p>
-            </div>
-          </div>
-
-          <Button>Close</Button>
-        </div>
-      ))}
-    </div>
-  );
-};
+// Components
+import FollowingList from './partials/following-list';
+import FollowersList from './partials/followers-list';
 
 export default function Profile() {
   // Router
