@@ -10,12 +10,103 @@ import {
   TabsList,
   TabsTrigger,
 } from '@/components/ui/organisms/tabs';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/molecules/dialog';
 
 // Router
 import { useRouter } from 'next/navigation';
 
 // Hooks
-import { useGetMe, useGetMePosts, useGetMeSavedPosts } from '@/hooks/useMe';
+import {
+  useGetMe,
+  useGetMePosts,
+  useGetMeSavedPosts,
+  useGetMeFollowers,
+  useGetMeFollowing,
+} from '@/hooks/useMe';
+
+const FollowersList = () => {
+  const { data, isLoading } = useGetMeFollowers({ page: 1, limit: 10 });
+  const followers = data?.data.users || [];
+
+  if (isLoading) return <div className="p-4 text-center">Loading...</div>;
+  if (followers.length === 0)
+    return <div className="p-4 text-center">No followers yet.</div>;
+
+  return (
+    <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
+      {followers.map((user) => (
+        <div key={user.id} className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
+            {user.avatarUrl ? (
+              <img
+                src={user.avatarUrl}
+                alt={user.username}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full bg-slate-200 flex items-center justify-center text-xs text-muted-foreground">
+                ?
+              </div>
+            )}
+          </div>
+          <div className="text-sm">
+            <p className="font-semibold">{user.username}</p>
+            <p className="text-muted-foreground">{user.name}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+const FollowingList = () => {
+  const { data, isLoading } = useGetMeFollowing({ page: 1, limit: 10 });
+  const following = data?.data.users || [];
+
+  if (isLoading) return <div className="p-4 text-center">Loading...</div>;
+  if (following.length === 0)
+    return <div className="p-4 text-center">No following yet.</div>;
+
+  return (
+    <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
+      {following.map((user) => (
+        <div key={user.id} className="flex items-center gap-3">
+          <div
+            onClick={() => console.log(user)}
+            className="flex flex-1 items-center gap-3"
+          >
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
+              {user.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.username}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-slate-200 flex items-center justify-center text-xs text-muted-foreground">
+                  ?
+                </div>
+              )}
+            </div>
+            <div className="text-sm">
+              <p className="font-semibold">{user.username}</p>
+              <p className="text-muted-foreground">{user.name}</p>
+            </div>
+          </div>
+
+          <Button>Close</Button>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 export default function Profile() {
   // Router
@@ -90,14 +181,41 @@ export default function Profile() {
             <span className="font-bold text-lg">{stats?.posts || 0}</span>
             <span className="text-xs text-muted-foreground">Posts</span>
           </div>
-          <div className="flex flex-col items-center">
-            <span className="font-bold text-lg">{stats?.followers || 0}</span>
-            <span className="text-xs text-muted-foreground">Followers</span>
-          </div>
-          <div className="flex flex-col items-center">
-            <span className="font-bold text-lg">{stats?.following || 0}</span>
-            <span className="text-xs text-muted-foreground">Following</span>
-          </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <div className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity">
+                <span className="font-bold text-lg">
+                  {stats?.followers || 0}
+                </span>
+                <span className="text-xs text-muted-foreground">Followers</span>
+              </div>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Followers</DialogTitle>
+              </DialogHeader>
+              <DialogDescription></DialogDescription>
+              <FollowersList />
+            </DialogContent>
+          </Dialog>
+
+          <Dialog>
+            <DialogTrigger asChild>
+              <div className="flex flex-col items-center cursor-pointer hover:opacity-80 transition-opacity">
+                <span className="font-bold text-lg">
+                  {stats?.following || 0}
+                </span>
+                <span className="text-xs text-muted-foreground">Following</span>
+              </div>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Following</DialogTitle>
+              </DialogHeader>
+              <DialogDescription></DialogDescription>
+              <FollowingList />
+            </DialogContent>
+          </Dialog>
           <div className="flex flex-col items-center">
             <span className="font-bold text-lg">{stats?.likes || 0}</span>
             <span className="text-xs text-muted-foreground">Likes</span>

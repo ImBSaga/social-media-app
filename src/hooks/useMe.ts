@@ -14,11 +14,15 @@ import {
   getMeSavedPostsService,
   getMeService,
   updateMeService,
+  getMeFollowersService,
+  getMeFollowingService,
 } from '@/services/me.service';
 import type {
   GetMePostsRequest,
   GetMeSavedPostsRequest,
   UpdateMeRequest,
+  GetMeFollowersRequest,
+  GetMeFollowingRequest,
 } from '@/types/me.type';
 
 // Get Me
@@ -137,6 +141,36 @@ export const useGetMeSavedPosts = (params: GetMeSavedPostsRequest) => {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['me-saved-posts', params],
     queryFn: () => getMeSavedPostsService(params),
+  });
+
+  return {
+    data,
+    isLoading,
+    isError,
+    error,
+  };
+};
+
+// Get Me Followers
+export const useGetMeFollowers = (params: GetMeFollowersRequest) => {
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ['me-followers', params],
+    queryFn: () => getMeFollowersService(params),
+  });
+
+  return {
+    data,
+    isLoading,
+    isError,
+    error,
+  };
+};
+
+// Get Me Following
+export const useGetMeFollowing = (params: GetMeFollowingRequest) => {
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ['me-following', params],
+    queryFn: () => getMeFollowingService(params),
   });
 
   return {

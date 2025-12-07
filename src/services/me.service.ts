@@ -7,6 +7,10 @@ import type {
   GetMePostsResponse,
   GetMeSavedPostsRequest,
   GetMeSavedPostsResponse,
+  GetMeFollowersRequest,
+  GetMeFollowersResponse,
+  GetMeFollowingRequest,
+  GetMeFollowingResponse,
   UpdateMeRequest,
   UpdateMeResponse,
 } from '@/types/me.type';
@@ -53,6 +57,26 @@ export const getMeSavedPostsService = async (
   params: GetMeSavedPostsRequest,
 ): Promise<GetMeSavedPostsResponse> => {
   const res = await api.get<GetMeSavedPostsResponse>(`${prefix}/saved`, {
+    params,
+  });
+  return res.data;
+};
+
+// Get Me Followers
+export const getMeFollowersService = async (
+  params: GetMeFollowersRequest,
+): Promise<GetMeFollowersResponse> => {
+  const res = await api.get<GetMeFollowersResponse>(`${prefix}/followers`, {
+    params,
+  });
+  return res.data;
+};
+
+// Get Me Following
+export const getMeFollowingService = async (
+  params: GetMeFollowingRequest,
+): Promise<GetMeFollowingResponse> => {
+  const res = await api.get<GetMeFollowingResponse>(`${prefix}/following`, {
     params,
   });
   return res.data;

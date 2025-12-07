@@ -48,6 +48,14 @@ export type Post = {
   createdAt: string;
 };
 
+export type User = {
+  id: number;
+  username: string;
+  name: string;
+  avatarUrl: string;
+  isFollowedByMe: boolean;
+};
+
 // Get Me
 export type GetMeResponse = {
   success: boolean;
@@ -110,6 +118,36 @@ export type GetMeSavedPostsResponse = {
   message: string;
   data: {
     posts: Post[];
+    pagination: Pagination;
+  };
+};
+
+// Get Me Followers
+export type GetMeFollowersRequest = {
+  page: number;
+  limit: number;
+};
+
+export type GetMeFollowersResponse = {
+  success: boolean;
+  message: string;
+  data: {
+    users: User[];
+    pagination: Pagination;
+  };
+};
+
+// Get Me Following
+export type GetMeFollowingRequest = {
+  page: number;
+  limit: number;
+};
+
+export type GetMeFollowingResponse = {
+  success: boolean;
+  message: string;
+  data: {
+    users: User[];
     pagination: Pagination;
   };
 };
