@@ -5,6 +5,8 @@ import type {
   GetMeResponse,
   GetMePostsRequest,
   GetMePostsResponse,
+  GetMeSavedPostsRequest,
+  GetMeSavedPostsResponse,
   UpdateMeRequest,
   UpdateMeResponse,
 } from '@/types/me.type';
@@ -42,6 +44,16 @@ export const updateMeService = async (
     headers: {
       'Content-Type': 'multipart/form-data',
     },
+  });
+  return res.data;
+};
+
+// Get Me Saved Posts
+export const getMeSavedPostsService = async (
+  params: GetMeSavedPostsRequest,
+): Promise<GetMeSavedPostsResponse> => {
+  const res = await api.get<GetMeSavedPostsResponse>(`${prefix}/saved`, {
+    params,
   });
   return res.data;
 };

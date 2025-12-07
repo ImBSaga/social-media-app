@@ -41,6 +41,13 @@ export type Item = {
   likedByMe: boolean;
 };
 
+export type Post = {
+  id: number;
+  imageUrl: string;
+  caption: string;
+  createdAt: string;
+};
+
 // Get Me
 export type GetMeResponse = {
   success: boolean;
@@ -89,5 +96,20 @@ export type UpdateMeResponse = {
     bio: string;
     avatarUrl: string;
     updatedAt: string;
+  };
+};
+
+// Get Me Saved Posts
+export type GetMeSavedPostsRequest = {
+  page: number;
+  limit: number;
+};
+
+export type GetMeSavedPostsResponse = {
+  success: boolean;
+  message: string;
+  data: {
+    posts: Post[];
+    pagination: Pagination;
   };
 };

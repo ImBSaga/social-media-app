@@ -11,10 +11,15 @@ import { meSchema, type MeTypes } from '@/lib/validation/me.validation';
 // Service
 import {
   getMePostsService,
+  getMeSavedPostsService,
   getMeService,
   updateMeService,
 } from '@/services/me.service';
-import type { GetMePostsRequest, UpdateMeRequest } from '@/types/me.type';
+import type {
+  GetMePostsRequest,
+  GetMeSavedPostsRequest,
+  UpdateMeRequest,
+} from '@/types/me.type';
 
 // Get Me
 export const useGetMe = () => {
@@ -124,5 +129,20 @@ export const useUpdateMe = () => {
     isMeLoading,
     avatarPreview,
     handleAvatarChange,
+  };
+};
+
+// Get Me Saved Posts
+export const useGetMeSavedPosts = (params: GetMeSavedPostsRequest) => {
+  const { data, isLoading, isError, error } = useQuery({
+    queryKey: ['me-saved-posts', params],
+    queryFn: () => getMeSavedPostsService(params),
+  });
+
+  return {
+    data,
+    isLoading,
+    isError,
+    error,
   };
 };

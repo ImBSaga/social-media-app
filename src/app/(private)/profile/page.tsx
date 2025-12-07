@@ -4,12 +4,18 @@ import Image from 'next/image';
 
 // Shadcn
 import { Button } from '@/components/ui/atoms/button';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/organisms/tabs';
 
 // Router
 import { useRouter } from 'next/navigation';
 
 // Hooks
-import { useGetMe, useGetMePosts } from '@/hooks/useMe';
+import { useGetMe, useGetMePosts, useGetMeSavedPosts } from '@/hooks/useMe';
 
 export default function Profile() {
   // Router
@@ -21,14 +27,20 @@ export default function Profile() {
     page: 1,
     limit: 10,
   });
+  const { data: savedPostsData, isLoading: isSavedPostsLoading } =
+    useGetMeSavedPosts({
+      page: 1,
+      limit: 10,
+    });
 
-  if (isMeLoading || isPostsLoading) {
+  if (isMeLoading || isPostsLoading || isSavedPostsLoading) {
     return <div>Loading...</div>;
   }
 
   const profile = meData?.data.profile;
   const stats = meData?.data.stats;
   const posts = postsData?.data.items;
+  const savedPosts = savedPostsData?.data.posts;
 
   return (
     <main className="flex flex-col justify-center min-h-screen w-[80vw] max-w-[400px] gap-5 overflow-auto mx-auto">
@@ -93,32 +105,71 @@ export default function Profile() {
         </div>
       </section>
 
-      {/* Posts Grid */}
-      <section className="grid grid-cols-3 gap-0.5 mt-2">
-        {posts?.map((post) => (
-          <div
-            key={post.id}
-            className="aspect-square bg-muted relative group cursor-pointer overflow-hidden"
-          >
-            {post.imageUrl ? (
-              <img
-                src={post.imageUrl}
-                alt={post.caption}
-                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
-                No Image
+      {/* Tabs for Posts and Saved Posts */}
+      <Tabs defaultValue="posts" className="w-full">
+        <TabsList className="w-full grid grid-cols-2">
+          <TabsTrigger value="posts">Posts</TabsTrigger>
+          <TabsTrigger value="saved">Saved</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="posts">
+          {/* Posts Grid */}
+          <section className="grid grid-cols-3 gap-0.5 mt-2">
+            {posts?.map((post) => (
+              <div
+                key={post.id}
+                className="aspect-square bg-muted relative group cursor-pointer overflow-hidden"
+              >
+                {post.imageUrl ? (
+                  <img
+                    src={post.imageUrl}
+                    alt={post.caption}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
+                    No Image
+                  </div>
+                )}
+              </div>
+            ))}
+            {(!posts || posts.length === 0) && (
+              <div className="col-span-3 py-10 text-center text-muted-foreground">
+                No posts yet.
               </div>
             )}
-          </div>
-        ))}
-        {(!posts || posts.length === 0) && (
-          <div className="col-span-3 py-10 text-center text-muted-foreground">
-            No posts yet.
-          </div>
-        )}
-      </section>
+          </section>
+        </TabsContent>
+
+        <TabsContent value="saved">
+          {/* Saved Posts Grid */}
+          <section className="grid grid-cols-3 gap-0.5 mt-2">
+            {savedPosts?.map((post) => (
+              <div
+                key={post.id}
+                className="aspect-square bg-muted relative group cursor-pointer overflow-hidden"
+              >
+                {post.imageUrl ? (
+                  <img
+                    src={post.imageUrl}
+                    alt={post.caption}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-muted text-muted-foreground">
+                    No Image
+                  </div>
+                )}
+              </div>
+            ))}
+            {(!savedPosts || savedPosts.length === 0) && (
+              <div className="col-span-3 py-10 text-center text-muted-foreground">
+                No saved posts yet.
+              </div>
+            )}
+          </section>
+        </TabsContent>
+      </Tabs>
 
       {/* Navigation */}
       <div className="fixed bottom-14 left-0 right-0 bg-amber-100 border-t border-border flex justify-around items-center h-16 max-w-md mx-auto z-10">

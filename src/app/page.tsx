@@ -1,5 +1,5 @@
-import Signup from './(public)/signup/page';
+import Signin from './(public)/signin/page';
 
 export default function Index() {
-  return <Signup />;
+  return <Signin />;
 }
