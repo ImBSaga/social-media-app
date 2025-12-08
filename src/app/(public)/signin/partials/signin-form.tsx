@@ -74,9 +74,9 @@ export default function SigninForm() {
         </Button>
 
         {/* Signup link */}
-        <div className="flex-center gap-1 text-text-sm font-semibold text-neutral-950 md:text-text-md">
+        <div className="flex-center gap-1 text-text-sm font-semibold md:text-text-md">
           <p>Don't have an account?</p>
-          <Link href="/signup" className="text-primary-500">
+          <Link href="/signup" className="text-blue-600">
             Signup
           </Link>
         </div>
