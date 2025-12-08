@@ -163,6 +163,7 @@ export default function ProfileDetails() {
           <section className="grid grid-cols-3 gap-0.5 mt-2">
             {posts?.map((post) => (
               <div
+                onClick={() => router.push(`/post/${post.id}`)}
                 key={post.id}
                 className="aspect-square bg-muted relative group cursor-pointer overflow-hidden"
               >
@@ -192,6 +193,7 @@ export default function ProfileDetails() {
           <section className="grid grid-cols-3 gap-0.5 mt-2">
             {likedPosts?.map((post) => (
               <div
+                onClick={() => router.push(`/post/${post.id}`)}
                 key={post.id}
                 className="aspect-square bg-muted relative group cursor-pointer overflow-hidden"
               >
