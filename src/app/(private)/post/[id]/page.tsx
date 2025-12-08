@@ -1,5 +1,8 @@
 'use client';
 
+// React
+import { useState } from 'react';
+
 // Router
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
@@ -9,11 +12,20 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/features/store';
 
 // Hooks
-import { useGetPost } from '@/hooks/usePost';
+import { useGetPost, useDeletePost } from '@/hooks/usePost';
 
 // Utils
 import { formatDistanceToNow } from 'date-fns';
 import { Button } from '@/components/ui/atoms/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/molecules/dialog';
+import { Loader2 } from 'lucide-react';
 
 export default function PostDetails() {
   // Router
@@ -23,8 +35,21 @@ export default function PostDetails() {
   // Redux
   const { user } = useSelector((state: RootState) => state.auth);
 
+  // State
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+
   // Hooks
   const { data, isLoading, isError } = useGetPost(postId);
+  const { onSubmit: deletePost, isPending: isDeleting } = useDeletePost();
+
+  const handleDeletePost = () => {
+    setIsDialogOpen(true);
+  };
+
+  const confirmDelete = () => {
+    deletePost(postId);
+    setIsDialogOpen(false);
+  };
 
   if (isLoading) {
     return (
@@ -92,7 +117,18 @@ export default function PostDetails() {
             </div>
 
             {/* Action Button - Only show if user is the author */}
-            {isAuthor && <Button variant="default">Edit</Button>}
+            {isAuthor && (
+              <Button
+                onClick={handleDeletePost}
+                variant="destructive"
+                disabled={isDeleting}
+              >
+                {isDeleting && (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                )}
+                Delete
+              </Button>
+            )}
           </div>
 
           {/* Caption */}
@@ -141,6 +177,38 @@ export default function PostDetails() {
           </div>
         </div>
       </div>
+
+      {/* Delete Confirmation Dialog */}
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent className="text-white">
+          <DialogHeader>
+            <DialogTitle>Delete Post</DialogTitle>
+            <DialogDescription className="text-gray-400">
+              Are you sure you want to delete this post? This action cannot be
+              undone.
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => setIsDialogOpen(false)}
+              disabled={isDeleting}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="destructive"
+              onClick={confirmDelete}
+              disabled={isDeleting}
+            >
+              {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Delete
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </main>
   );
 }
