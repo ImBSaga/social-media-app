@@ -13,43 +13,47 @@ export default function FollowersList() {
   const { toggleFollow, isLoading: isFollowLoading } = useFollow();
   const followers = data?.data.users || [];
 
-  if (isLoading) return <div className="p-4 text-center">Loading...</div>;
+  if (isLoading) return <div className="p-4 text-center text-xs text-zinc-400 animate-pulse">Loading followers...</div>;
   if (followers.length === 0)
-    return <div className="p-4 text-center">No followers yet.</div>;
+    return <div className="p-4 text-center text-xs text-zinc-500">No followers yet.</div>;
 
   return (
-    <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto">
+    <div className="flex flex-col gap-4 max-h-[60vh] overflow-y-auto pr-1">
       {followers.map((user) => (
         <div key={user.id} className="flex items-center gap-3">
           <div
             onClick={() => router.push(`/profile/${user.username}`)}
-            className="flex flex-1 items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity"
+            className="flex flex-1 items-center gap-3 cursor-pointer group min-w-0"
           >
-            <div className="w-10 h-10 rounded-full overflow-hidden bg-muted shrink-0 border border-border">
-              {user.avatarUrl ? (
-                <img
-                  src={user.avatarUrl}
-                  alt={user.username}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full bg-slate-200 flex items-center justify-center text-xs text-muted-foreground">
-                  ?
-                </div>
-              )}
+            <div className="w-10 h-10 rounded-full overflow-hidden shrink-0 p-[1px] bg-gradient-to-br from-indigo-500 to-pink-500">
+              <div className="w-full h-full rounded-full overflow-hidden bg-zinc-900 relative">
+                {user.avatarUrl ? (
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.username}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-zinc-850 flex items-center justify-center text-xs text-zinc-300 font-bold">
+                    {user.username.charAt(0).toUpperCase()}
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="text-sm">
-              <p className="font-semibold">{user.username}</p>
-              <p className="text-muted-foreground">{user.name}</p>
+            <div className="text-sm min-w-0">
+              <p className="font-semibold text-white truncate group-hover:underline">@{user.username}</p>
+              <p className="text-[11px] text-zinc-400 truncate">{user.name}</p>
             </div>
           </div>
 
           <Button
             onClick={() => toggleFollow(user.username, user.isFollowedByMe)}
             disabled={isFollowLoading}
-            // variant={user.isFollowedByMe ? 'secondary' : 'default'}
-            variant={'default'}
-            className="min-w-[100px] transition-all"
+            className={`min-w-[90px] h-8 rounded-xl text-xs font-semibold transition-all active:scale-95 ${
+              user.isFollowedByMe 
+                ? 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white border border-white/5' 
+                : 'bg-indigo-600 hover:bg-indigo-500 text-white'
+            }`}
           >
             {user.isFollowedByMe ? 'Following' : 'Follow'}
           </Button>
@@ -58,3 +62,4 @@ export default function FollowersList() {
     </div>
   );
 }
+

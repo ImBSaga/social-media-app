@@ -30,6 +30,7 @@ import {
 // Components
 import UserFollowingList from './partials/following-list';
 import UserFollowersList from './partials/followers-list';
+import { Home, PlusSquare, User } from 'lucide-react';
 
 export default function ProfileDetails() {
   const router = useRouter();
@@ -67,7 +68,7 @@ export default function ProfileDetails() {
   const likedPosts = likedPostsData?.data.posts;
 
   return (
-    <main className="flex flex-col justify-center min-h-screen w-[80vw] max-w-[400px] gap-5 overflow-auto mx-auto pb-20">
+    <main className="flex flex-col justify-center min-h-screen w-[80vw] max-w-[400px] gap-5 overflow-auto mx-auto pb-20 bg-black/60 backdrop-blur-xl rounded-2xl border border-white/10">
       {/* Profile Info */}
       <section className="p-4 flex flex-col gap-6">
         <div className="flex items-center gap-6">
@@ -220,11 +221,7 @@ export default function ProfileDetails() {
       </Tabs>
 
       {/* Navigation */}
-      <div className="fixed bottom-14 left-0 right-0 bg-amber-100 border-t border-border flex justify-around items-center h-16 max-w-md mx-auto z-10">
-        <Button onClick={() => router.push('/timeline')}>Home</Button>
-        <Button onClick={() => router.push('/post/add-post')}>Post</Button>
-        <Button onClick={() => router.push('/profile')}>Profile</Button>
-      </div>
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-[400px] bg-slate-950/60 backdrop-blur-xl border border-white/10 rounded-2xl h-16 flex justify-around items-center px-4 z-50 shadow-2xl"><button onClick={() => router.push('/timeline')} className="flex flex-col items-center text-zinc-400 hover:text-white transition-all"><Home className="h-4.5 w-4.5" /><span className="text-[9px] font-semibold">Home</span></button><button onClick={() => router.push('/post/add-post')} className="flex flex-col items-center text-zinc-400 hover:text-white transition-all"><PlusSquare className="h-4.5 w-4.5" /><span className="text-[9px] font-semibold">Post</span></button><button onClick={() => router.push('/profile')} className="flex flex-col items-center text-indigo-400 transition-colors bg-white/5 rounded-xl"><User className="h-4.5 w-4.5" /><span className="text-[9px] font-semibold">Profile</span></button></div>
     </main>
   );
 }

@@ -28,7 +28,7 @@ export default function EditProfile() {
   }
 
   return (
-    <main className="flex flex-col justify-center min-h-screen w-[80vw] max-w-[400px] gap-5 overflow-auto mx-auto">
+    <main className="flex flex-col justify-center min-h-screen w-[80vw] max-w-[400px] gap-5 overflow-auto mx-auto bg-black/60 backdrop-blur-xl rounded-2xl border border-white/10 p-6">
       <div className="text-center">
         <h1 className="text-2xl font-bold">Edit Profile</h1>
         <p className="text-gray-500">Update your personal information</p>
@@ -105,8 +105,8 @@ export default function EditProfile() {
         <div className="flex gap-4 pt-4">
           <Button
             type="button"
-            variant="default"
-            className="w-full"
+            variant="outline"
+            className="w-full bg-white/5 border border-white/10 text-zinc-300 hover:bg-white/10"
             onClick={() => router.back()}
           >
             Cancel
